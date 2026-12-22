@@ -6,7 +6,7 @@
 /*   By: alejandj <alejandj@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 12:50:35 by alejandj          #+#    #+#             */
-/*   Updated: 2026/12/12 19:43:23 by alejandj         ###   ########.fr       */
+/*   Updated: 2026/12/22 17:23:17 by alejandj         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,6 +28,12 @@ ScalarConverter& ScalarConverter::operator=(const ScalarConverter& object)
 ScalarConverter::~ScalarConverter() {}
 
 // ===================================================================================
+
+static bool isPseudoLiteral(const std::string& literal)
+{
+	return (literal == "+inff" || literal == "-inff" || literal == "nanf" 
+		|| literal == "+inf" || literal == "-inf" || literal == "nan");
+}
 
 static bool isCharLiteral(const std::string& literal)
 {
@@ -56,7 +62,27 @@ static bool isIntLiteral(const std::string& literal)
 
 void ScalarConverter::convert(const std::string& literal)
 {
-	// 1. Check if is char
+	// 1. Check if is pseudo-literal
+	if (isPseudoLiteral(literal))
+	{
+		std::cout << "char: impossible" << std::endl;
+		std::cout << "int: impossible" << std::endl;
+
+		if (literal == "+inf" || literal == "-inf" || literal == "nan")
+		{
+			std::cout << "float: " << literal + 'f' << std::endl;
+			std::cout << "double: " << literal << std::endl;
+		}
+		else
+		{
+			std::cout << "float: " << literal << std::endl;
+			std::cout << "double: " << literal.substr(0, literal.length() - 1) << std::endl;
+		}
+
+		return ;
+	}
+	
+	// 2. Check if is char
 	if (isCharLiteral(literal))
 	{
 		char c = literal[0];
@@ -73,7 +99,7 @@ void ScalarConverter::convert(const std::string& literal)
 		return ;
 	}
 
-	// 2. Check if is int
+	// 3. Check if is int
 	if (isIntLiteral(literal))
 	{
 		double n = strtod(literal.c_str(), NULL);
@@ -85,16 +111,21 @@ void ScalarConverter::convert(const std::string& literal)
 		else
 			std::cout << "char: '" << static_cast<char>(n) << "'" << std::endl;
 
-		if (n > INT_MAX || n < INT_MIN)
+		if (n < INT_MIN || n > INT_MAX)
 			std::cout << "int: impossible" << std::endl;
 		else
 			std::cout << "int: " << static_cast<int>(n) << std::endl;
 
-		// Scientific notation
-		if (n <= -1000000 || n >= 1000000)
-			std::cout << "float: " << static_cast<float>(n) << "f" << std::endl;
+		if (n < -FLT_MAX || n > FLT_MAX)
+			std::cout << "float: impossible" << std::endl;
 		else
-			std::cout << "float: " << std::fixed << std::setprecision(1) << static_cast<float>(n) << "f" << std::endl;
+		{
+			// Scientific notation
+			if (n <= -1000000 || n >= 1000000)
+				std::cout << "float: " << static_cast<float>(n) << "f" << std::endl;
+			else
+				std::cout << "float: " << std::fixed << std::setprecision(1) << static_cast<float>(n) << "f" << std::endl;
+		}
 
 		std::cout << "double: " << n << std::endl;
 
