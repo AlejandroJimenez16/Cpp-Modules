@@ -6,7 +6,7 @@
 /*   By: alejandj <alejandj@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 12:25:36 by alejandj          #+#    #+#             */
-/*   Updated: 2026/12/22 17:32:31 by alejandj         ###   ########.fr       */
+/*   Updated: 2026/12/27 13:47:33 by alejandj         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 
 #include <string>
 #include <iostream>
-#include <iomanip>
+#include <sstream>
 #include <cstdlib>
 #include <climits>
 #include <cfloat>
